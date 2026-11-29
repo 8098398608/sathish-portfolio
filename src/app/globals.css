@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #0a0a0a;
+  --color-paper: #f4f2ee;
+  --color-surface: #fafafa;
+  --color-muted: #71717a;
+  --color-line: #e4e4e7;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #f4f2ee;
+  color: #0a0a0a;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 3px;
+}
+
+/* Hero ghost outlined word */
+.hero-ghost-word {
+  color: transparent;
+  -webkit-text-stroke: 2px #c98282;
+  opacity: 0.36;
+  user-select: none;
+}
+
+/* 3D ID Card helpers */
+.id-card-perspective {
+  perspective: 1200px;
+}
+
+.id-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.id-card-inner[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .id-card-flip-trigger:hover .id-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.id-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.id-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Contact letter hop animation */
+@keyframes letter-hop {
+  0% {
+    transform: translateY(0);
+  }
+  38% {
+    transform: translateY(-0.24em);
+  }
+  70% {
+    transform: translateY(0.04em);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.hop-letter {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hop-letter.is-hopping {
+  animation: letter-hop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll reveal helper */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero floating breathing animation */
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero-float {
+  animation: hero-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .id-card-inner,
+  .hop-letter,
+  .reveal-up,
+  .hero-float {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+  }
+}
